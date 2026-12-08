@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using ShopList.Maui.Data;
 
 namespace ShopList.Maui
 {
@@ -7,6 +7,12 @@ namespace ShopList.Maui
         public App()
         {
             InitializeComponent();
+            InitializeDb();
+        }
+
+        private async void InitializeDb()
+        {
+            await AppSQLiteDatabase.InitializeDatabaseAsync();
         }
 
         protected override Window CreateWindow(IActivationState? activationState)
